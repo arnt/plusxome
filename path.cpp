@@ -35,8 +35,9 @@ Path::Path( const string & s )
 	unsigned int cs = i;
 	while ( i < s.size() && s[i] != '?' && s[i] != '/' )
 	    ++i;
-	if ( i > cs )
-	    parsed.push_back( s.substr( cs, i-cs ) );
+	string c = s.substr( cs, i-cs );
+	if ( !c.empty() && c != "." && c != ".." )
+	    parsed.push_back( c );
 	else if ( i >= s.size() || s[i] == '?' )
 	    trailingSlash = true;
     }
