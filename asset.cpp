@@ -67,7 +67,7 @@ std::shared_ptr<Asset> Asset::find( const string & path )
 	struct stat st;
 	if ( ::stat( (Config::assetDirectory + path).c_str(), &st ) == 0 &&
 	     S_ISREG(st.st_mode) )
-	    (new Asset( path ))->reload( path );
+	    (new Asset( path ))->reload( Config::assetDirectory + path );
     }
 
     if ( assets.find( path ) != assets.end() )
