@@ -83,8 +83,8 @@ string Rendering::httpHeadResponse()
 	" Have a nice day\r\n"
 	"Content-Type: " + ctype + "\r\n"
 	"Content-Length: " + boost::lexical_cast<string>( tmp.size() ) + "\r\n"
-	"ETag: " + boost::lexical_cast<string>( start ) + "-" +
-	boost::lexical_cast<string>( etag ) + "\r\n"
+	"ETag: \"" + boost::lexical_cast<string>( start ) + "-" +
+	boost::lexical_cast<string>( etag ) + "\"\r\n"
 	"Cache-Control: public, max-age=" +
 	boost::lexical_cast<string>( lifetime ) + "\r\n"
 	"Age: 0\r\n"
