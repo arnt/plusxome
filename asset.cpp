@@ -39,6 +39,8 @@ void Asset::reload( const string & file )
 {
     if ( c )
 	::munmap( c, s );
+    c = 0;
+    s = 0;
 
     int fd = ::open( file.c_str(), O_RDONLY );
 
@@ -46,13 +48,18 @@ void Asset::reload( const string & file )
         return;
 
     struct stat st;
-    if ( ::fstat( fd, &st ) < 0 )
+    if ( ::fstat( fd, &st ) < 0 || st.st_size == 0 ) {
+	::close( fd );
         return;
+    }
+
+    void * m = ::mmap( 0, st.st_size, PROT_READ, MAP_PRIVATE, fd, 0 );
+    ::close( fd );
+    if ( m == MAP_FAILED )
+	return;
 
     s = st.st_size;
-    c = reinterpret_cast<char*>
-	( ::mmap( 0, s, PROT_READ, MAP_PRIVATE, fd, 0 ) );
-    ::close( fd );
+    c = reinterpret_cast<char*>( m );
 }
 
 
